@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.0 - 2026-12-02
+
+### Added
+
+- `Language` parses from its code or English name (`ar`, `en`, `arabic`, `english`, in any case) with `FromStr`, so a language can be read from configuration. Other text returns the new `Error::UnknownLanguage`.
+
 ## 1.0.0 - 2026-12-02
 
 ### Added

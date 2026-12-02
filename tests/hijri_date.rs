@@ -175,6 +175,30 @@ fn month_names() {
 }
 
 #[test]
+fn languages_parse_from_codes_and_names() {
+    for text in ["ar", "AR", "arabic", " Arabic "] {
+        assert_eq!(text.parse::<Language>(), Ok(Language::Arabic), "{text:?}");
+    }
+
+    for text in ["en", "EN", "english", "\tEnglish\n"] {
+        assert_eq!(text.parse::<Language>(), Ok(Language::English), "{text:?}");
+    }
+
+    for text in ["", "fr", "ara", "en-US", "arab ic"] {
+        assert_eq!(
+            text.parse::<Language>(),
+            Err(Error::UnknownLanguage),
+            "{text:?}"
+        );
+    }
+
+    assert_eq!(
+        Error::UnknownLanguage.to_string(),
+        "unknown language, expected ar or en"
+    );
+}
+
+#[test]
 fn months_until_counts_whole_months() {
     // 1445-01-30 plus one month is 1445-02-29, the last day of Safar.
     assert_eq!(hijri(1445, 1, 30).months_until(hijri(1445, 2, 29)), 1);
