@@ -51,6 +51,8 @@ Everything is imported from the crate root: `use pharaonic_hijri::{Converter, Er
 | `Language::Arabic` | `مُحرَّم` … `ذو الحِجّة` |
 | `Language::English` | `Muharram` … `Dhu Al-Hijjah` |
 
+`Language` implements `FromStr`: `"ar"`, `"en"`, `"arabic"` and `"english"` parse in any case, and other text returns `Error::UnknownLanguage`.
+
 `Language` is `#[non_exhaustive]`: more languages may be added in a minor release.
 
 ### Error
@@ -61,5 +63,6 @@ Everything is imported from the crate root: `use pharaonic_hijri::{Converter, Er
 | `Error::OutOfRange` | Outside the supported range |
 | `Error::Parse` | Not a `YYYY-MM-DD` string |
 | `Error::UnknownDirective` | An unsupported `strftime` directive |
+| `Error::UnknownLanguage` | Not a supported language code or name |
 
 See [Errors](#errors) for when each one happens.

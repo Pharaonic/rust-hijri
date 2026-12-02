@@ -103,3 +103,22 @@ fn main() -> Result<(), Error> {
     Ok(())
 }
 ```
+
+To take the language from a setting, parse it. Codes and English names work, in any case:
+
+```rust title="src/main.rs"
+use pharaonic_hijri::{Error, HijriDate, Language};
+
+fn main() -> Result<(), Error> {
+    let language: Language = std::env::var("HIJRI_LANGUAGE")
+        .as_deref()
+        .unwrap_or("en")
+        .parse()?;
+
+    let date = HijriDate::new(1445, 9, 1)?;
+
+    println!("{}", date.strftime("%-d %B %Y", language)?);
+
+    Ok(())
+}
+```
