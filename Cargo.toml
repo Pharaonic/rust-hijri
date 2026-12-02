@@ -23,7 +23,7 @@ serde = ["dep:serde_core"]
 
 [dependencies]
 jiff = { version = "1.0.0", default-features = false }
-serde_core = { version = "1.0.220", optional = true, default-features = false }
+serde_core = { version = "1.0.221", optional = true, default-features = false }
 
 [dev-dependencies]
 jiff = { version = "1.0.0" }
