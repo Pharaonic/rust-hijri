@@ -1,0 +1,23 @@
+- Getting Started
+  - [Overview](#overview)
+  - [Installation](#installation)
+  - [Basic Usage](#basic-usage)
+  - [Day Adjustment](#adjustment)
+- Usage
+  - [Gregorian to Hijri](#gregorian-to-hijri)
+  - [Hijri to Gregorian](#hijri-to-gregorian)
+  - [Date Math](#date-math)
+  - [Formatting](#formatting)
+  - [Hijri Calendar](#hijri-calendar)
+  - [Cargo Features](#features)
+- API Reference
+  - [Errors](#errors)
+  - [Types & Methods](#api-reference)
+  - [Coming from PHP Hijri](#coming-from-php)
+- Examples
+  - [Use Cases](#examples)
+  - [Troubleshooting](#troubleshooting)
+- Community
+  - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)
