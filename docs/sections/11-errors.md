@@ -8,6 +8,7 @@ Every fallible method returns `Result<_, pharaonic_hijri::Error>`. The crate nev
 | `Error::OutOfRange` | A year outside 1 to 9999, a Gregorian date before July 622 or after the end of Jiff's dates, or math that leaves that range | `date is outside the supported range` |
 | `Error::Parse` | A string that isn't `YYYY-MM-DD` | `hijri date must use the YYYY-MM-DD format` |
 | `Error::UnknownDirective` | A `strftime` directive the crate doesn't support, or a `%` at the end | `unsupported strftime directive` |
+| `Error::UnknownLanguage` | Text that isn't `ar`, `en`, `arabic` or `english` when parsing a `Language` | `unknown language, expected ar or en` |
 
 `Error` is `#[non_exhaustive]`, so a `match` needs a wildcard arm:
 

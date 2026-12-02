@@ -25,6 +25,9 @@ pub enum Error {
     /// The format string has a directive that
     /// [`HijriDate::strftime`](crate::HijriDate::strftime) does not support.
     UnknownDirective,
+    /// The text is not a supported language: `ar`, `en`, `arabic` or
+    /// `english`, in any case.
+    UnknownLanguage,
 }
 
 impl fmt::Display for Error {
@@ -34,6 +37,7 @@ impl fmt::Display for Error {
             Self::OutOfRange => "date is outside the supported range",
             Self::Parse => "hijri date must use the YYYY-MM-DD format",
             Self::UnknownDirective => "unsupported strftime directive",
+            Self::UnknownLanguage => "unknown language, expected ar or en",
         })
     }
 }
